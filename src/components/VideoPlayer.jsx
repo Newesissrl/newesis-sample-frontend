@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import Card from "./Card";
-import qs from "qs";
+import { getLocale } from "../utils/locale";
 import API from "../utils/api";
 
 export default function VideoPlayer({ query }) {
   const [videos, setVideos] = useState([]);
   const [homePageVideo, setHomePageVideo] = useState(null);
-  const locale = (qs.parse(window.location.search) || {}).locale || "en";
+  const locale = getLocale();
   const limit = 1;
 
   const fetchData = async (page) => {

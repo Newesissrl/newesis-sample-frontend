@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Card from "./Card";
-import qs from "qs";
+import { getLocale } from "../utils/locale";
 import API from "../utils/api";
 import SwiperCore from "swiper";
 import { Virtual, Navigation } from "swiper/modules";
@@ -10,12 +10,15 @@ import "swiper/css/navigation";
 SwiperCore.use([Virtual]);
 export default function CardList({ title, query }) {
   const [data, setData] = useState(null);
-  const [hasNextPage, setHasNextPage] = useState(true);
+  const nextPage = useRef(1);
 
-  const locale = (qs.parse(window.location.search) || {}).locale || "en";
+  const locale = getLocale();
   const limit = 10;
   // fetch data when page load
-  const fetchData = async (page) => {
+  const fetchNextPage = async () => {
+    const page = nextPage.current;
+    if (!page) return;
+    nextPage.current = null; // one request at a time
     try {
       const res = await API.fetchAsJson(
         "stories",
@@ -26,17 +29,20 @@ export default function CardList({ title, query }) {
         },
         locale,
       );
-      const _data = [].concat(data || [], res.docs).flat();
-      setData(_data);
-      setHasNextPage(res.nextPage);
-    } catch (e) {}
+      setData((loaded) => [...(loaded || []), ...res.docs]);
+      nextPage.current = res.nextPage;
+    } catch (e) {
+      nextPage.current = page;
+    }
   };
   useEffect(() => {
-    fetchData(1);
+    fetchNextPage();
   }, []);
   const onActiveIndexChange = (swiper) => {
-    if (data && hasNextPage && swiper.activeIndex >= data.length - 1) {
-      fetchData(parseInt(swiper.activeIndex / limit) + 2);
+    // Several cards are visible: load more one screen before the last card.
+    const visible = swiper.slidesPerViewDynamic();
+    if (swiper.activeIndex + 2 * visible >= swiper.slides.length) {
+      fetchNextPage();
     }
   };
   return (

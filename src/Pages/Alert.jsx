@@ -2,7 +2,8 @@ import React, { useContext, useEffect } from "react";
 import ReactHtmlParser from "react-html-parser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { SocketContext, getSocketLocale } from "../utils/socket";
+import { SocketContext } from "../utils/socket";
+import { getLocale } from "../utils/locale";
 import API from "../utils/api";
 
 // Mzinga 2.0 sends localized fields already in the socket's locale (a string);
@@ -57,7 +58,7 @@ const ToastMsg = ({ msg, locale }) => {
 };
 function AlertModal() {
   const socket = useContext(SocketContext);
-  const locale = getSocketLocale();
+  const locale = getLocale();
 
   useEffect(() => {
     const onAlert = (msg) => {
