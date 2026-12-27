@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import qs from "qs";
+import { getLocale } from "../utils/locale";
 import API from "../utils/api";
 import pictureHelper from "../utils/pictureHelper";
 import ReactHtmlParser from "react-html-parser";
@@ -36,7 +36,7 @@ const Detail = () => {
   const [countries, setCountries] = useState([]);
   const [usStates, setUsStates] = useState([]);
   let { slug } = useParams();
-  const locale = (qs.parse(window.location.search) || {}).locale || "en";
+  const locale = getLocale();
 
   const getLocalizedText = (key) => {
     const texts = {

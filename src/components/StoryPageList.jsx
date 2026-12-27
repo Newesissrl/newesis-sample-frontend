@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Card from "./Card";
-import qs from "qs";
+import { getLocale } from "../utils/locale";
 import API from "../utils/api";
 import SwiperCore from "swiper";
 import { Virtual, Grid } from "swiper/modules";
@@ -13,7 +13,7 @@ export default function StoryPageList({ title, query }) {
   const [data, setData] = useState(null);
   const [hasNextPage, setHasNextPage] = useState(true);
 
-  const locale = (qs.parse(window.location.search) || {}).locale || "en";
+  const locale = getLocale();
   const limit = 40;
   // fetch data when page load
   const fetchData = async (page) => {

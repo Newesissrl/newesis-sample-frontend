@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import qs from "qs";
+import { getLocale } from "../utils/locale";
 import API from "../utils/api";
 import ReactHtmlParser from "react-html-parser";
 import { Helmet } from "react-helmet";
@@ -7,7 +7,7 @@ import { titleSuffix } from "../utils/contentFilterHelper";
 
 export default function PrivacyPolicy() {
   const [item, setItem] = useState(null);
-  const locale = (qs.parse(window.location.search) || {}).locale || "en";
+  const locale = getLocale();
   useEffect(() => {
     const fetchData = async () => {
       try {

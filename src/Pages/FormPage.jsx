@@ -1,4 +1,4 @@
-import qs from "qs";
+import { getLocale } from "../utils/locale";
 import React, { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { useParams } from "react-router-dom";
@@ -32,7 +32,7 @@ export default function FormPage() {
   const [usStates, setUsStates] = useState([]);
   let { slug } = useParams();
   const [disabled, setDisabled] = useState(false);
-  const locale = (qs.parse(window.location.search) || {}).locale || "en";
+  const locale = getLocale();
 
   const getLocalizedText = (key) => {
     const texts = {
