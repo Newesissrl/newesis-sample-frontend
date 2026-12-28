@@ -1,5 +1,6 @@
+import { getCountries } from "../utils/countries";
 import { getLocale } from "../utils/locale";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { useParams } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
@@ -28,11 +29,11 @@ const ToastMsg = ({ item }) => {
 export default function FormPage() {
   const [item, setItem] = useState(null);
   const [formData, setFormData] = useState({});
-  const [countries, setCountries] = useState([]);
   const [usStates, setUsStates] = useState([]);
   let { slug } = useParams();
   const [disabled, setDisabled] = useState(false);
   const locale = getLocale();
+  const countries = useMemo(() => getCountries(locale), [locale]);
 
   const getLocalizedText = (key) => {
     const texts = {
@@ -176,28 +177,6 @@ export default function FormPage() {
       ]);
     }
   };
-
-  // fetch countries
-  useEffect(() => {
-    const fetchCountries = async () => {
-      try {
-        const response = await fetch(
-          "https://restcountries.com/v3.1/all?fields=name,cca2",
-        );
-        const data = await response.json();
-        const sortedCountries = data
-          .map((country) => ({
-            code: country.cca2,
-            name: country.name.common,
-          }))
-          .sort((a, b) => a.name.localeCompare(b.name));
-        setCountries(sortedCountries);
-      } catch (e) {
-        console.log("Failed to fetch countries:", e);
-      }
-    };
-    fetchCountries();
-  }, []);
   return (
     item && (
       <React.Fragment>
