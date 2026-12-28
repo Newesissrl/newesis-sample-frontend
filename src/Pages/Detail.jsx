@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
+import { getCountries } from "../utils/countries";
 import { getLocale } from "../utils/locale";
 import API from "../utils/api";
 import pictureHelper from "../utils/pictureHelper";
@@ -33,10 +34,10 @@ const Detail = () => {
   const [media, setMedia] = useState(false);
   const [formData, setFormData] = useState({});
   const [disabled, setDisabled] = useState(false);
-  const [countries, setCountries] = useState([]);
   const [usStates, setUsStates] = useState([]);
   let { slug } = useParams();
   const locale = getLocale();
+  const countries = useMemo(() => getCountries(locale), [locale]);
 
   const getLocalizedText = (key) => {
     const texts = {
@@ -208,28 +209,6 @@ const Detail = () => {
       ]);
     }
   };
-
-  // fetch countries
-  useEffect(() => {
-    const fetchCountries = async () => {
-      try {
-        const response = await fetch(
-          "https://restcountries.com/v3.1/all?fields=name,cca2",
-        );
-        const data = await response.json();
-        const sortedCountries = data
-          .map((country) => ({
-            code: country.cca2,
-            name: country.name.common,
-          }))
-          .sort((a, b) => a.name.localeCompare(b.name));
-        setCountries(sortedCountries);
-      } catch (e) {
-        console.log("Failed to fetch countries:", e);
-      }
-    };
-    fetchCountries();
-  }, []);
 
   return (
     item && (
