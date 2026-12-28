@@ -32,6 +32,22 @@ const API = {
     );
     return await req.json();
   },
+  /**
+   * The story with this slug or ID, or null when the site doesn't have it in
+   * this language: Mzinga publishes each language on its own.
+   */
+  fetchStory: async function (slugOrId, locale = getLocale()) {
+    const name = encodeURIComponent(slugOrId);
+    for (const path of [`byslug/${name}`, name]) {
+      const res = await fetch(
+        `${apiBaseUrl}/api/stories/${path}?locale=${locale}`,
+      );
+      if (res.ok) {
+        return await res.json();
+      }
+    }
+    return null;
+  },
   post: async function (endpoint, locale = getLocale(), data) {
     const req = await fetch(`${apiBaseUrl}/api/${endpoint}?locale=${locale}`, {
       method: "POST",

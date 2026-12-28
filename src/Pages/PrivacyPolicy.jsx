@@ -1,31 +1,32 @@
 import React, { useEffect, useState } from "react";
 import { getLocale } from "../utils/locale";
 import API from "../utils/api";
+import NotAvailable from "../components/NotAvailable";
 import ReactHtmlParser from "react-html-parser";
 import { Helmet } from "react-helmet";
 import { titleSuffix } from "../utils/contentFilterHelper";
 
+const SLUG = "newesis-srl-privacy-policy";
+
 export default function PrivacyPolicy() {
   const [item, setItem] = useState(null);
+  const [isMissing, setIsMissing] = useState(false);
   const locale = getLocale();
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await API.fetchBySlugAsJson(
-          "stories",
-          locale,
-          "newesis-srl-privacy-policy",
-        );
-        if (!res) {
-          return;
-        }
+        const res = await API.fetchStory(SLUG, locale);
         setItem(res);
+        setIsMissing(!res);
       } catch (e) {
         console.log(e);
       }
     };
     fetchData();
   }, [locale]);
+  if (isMissing) {
+    return <NotAvailable slug={SLUG} path="/privacy-policy" />;
+  }
   return (
     item && (
       <React.Fragment>
@@ -44,7 +45,7 @@ export default function PrivacyPolicy() {
                   b.columns.map((c) => {
                     return (
                       <div key={c.id} className="body-cols">
-                        {ReactHtmlParser(c.serialized.html, true)}
+                        {ReactHtmlParser(c.serialized?.html || "", true)}
                       </div>
                     );
                   }),

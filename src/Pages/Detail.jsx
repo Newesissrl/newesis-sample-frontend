@@ -7,6 +7,7 @@ import ReactHtmlParser from "react-html-parser";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import dayjs from "dayjs";
+import NotAvailable from "../components/NotAvailable";
 import Picture from "../components/Picture";
 import { titleSuffix } from "../utils/contentFilterHelper";
 import { ToastContainer, toast } from "react-toastify";
@@ -31,6 +32,7 @@ const linkifyText = (html) => {
 
 const Detail = () => {
   const [item, setItem] = useState(null);
+  const [isMissing, setIsMissing] = useState(false);
   const [media, setMedia] = useState(false);
   const [formData, setFormData] = useState({});
   const [disabled, setDisabled] = useState(false);
@@ -107,36 +109,24 @@ const Detail = () => {
   };
   // fetch data when page load
   useEffect(() => {
+    let isCurrent = true;
     const fetchData = async () => {
       try {
-        try {
-          // First try to fetch by slug
-          let res = await API.fetchBySlugAsJson("stories", locale, slug);
-          if (res.body.length > 1 && res.body[1]?.media) {
-            setMedia(res.body[1]?.media);
-          } else if (res.thumb) {
-            setMedia(res.thumb);
-          }
-          setItem(res);
-        } catch (e) {
-          // If slug fails, try to fetch by ID
-          try {
-            let res = await API.fetchSingleAsJson("stories", slug, locale);
-            if (res.body.length > 1 && res.body[1]?.media) {
-              setMedia(res.body[1]?.media);
-            } else if (res.thumb) {
-              setMedia(res.thumb);
-            }
-            setItem(res);
-          } catch (e2) {
-            console.log('Story not found:', e2);
-          }
+        const res = await API.fetchStory(slug, locale);
+        if (!isCurrent) {
+          return;
         }
+        setMedia(res?.body?.[1]?.media || res?.thumb || false);
+        setItem(res);
+        setIsMissing(!res);
       } catch (e) {
         console.log(e);
       }
     };
     fetchData();
+    return () => {
+      isCurrent = false;
+    };
   }, [slug, locale]);
 
   const fetchUsStates = async () => {
@@ -209,6 +199,10 @@ const Detail = () => {
       ]);
     }
   };
+
+  if (isMissing) {
+    return <NotAvailable slug={slug} />;
+  }
 
   return (
     item && (
@@ -531,7 +525,7 @@ const Detail = () => {
                   b.columns.map((c) => {
                     return (
                       <div key={c.id} className="body-cols">
-                        {ReactHtmlParser(linkifyText(c.serialized.html), true)}
+                        {ReactHtmlParser(linkifyText(c.serialized?.html || ""), true)}
                       </div>
                     );
                   })
