@@ -14,6 +14,16 @@ Newesis Sample Frontend is a simple React frontend web application. It uses the 
 
 Run `yarn` and then `yarn start`
 
+## Container image
+
+`ghcr.io/newesissrl/newesis-sample-frontend:<version>`, for amd64 and arm64. Every push to `main` publishes a version and deploys it to newesis.com and mzinga.io. The site is configured when the container starts, with `TENANT`, `TITLE`, `DESCRIPTION` and the `REACT_APP_*` variables:
+
+```bash
+docker run -p 3000:3000 -e REACT_APP_API_BASE_URL=https://api.example.com -e TITLE="My site" ghcr.io/newesissrl/newesis-sample-frontend:<version>
+```
+
+The web server in the image has its own dependencies in `server/`.
+
 ## Live alerts (Mzinga 2.0)
 
 Alerts are shown as they're published, over Socket.IO to `REACT_APP_WS_BASE_URL`. The site works with both back ends:

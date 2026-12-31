@@ -35,7 +35,7 @@ fi
 echo "Updating home page title and description"
 sed -i -e "s/__tenant.site.title__/$TITLE/g" -e "s/__tenant.site.description__/$DESCRIPTION/g" /app/build/index.html
 
-if [ "$1" = 'yarn' ]; then
+if [ "$1" = 'serve' ]; then
     node /docker-entrypoint/build-env.js /app/build/
     exec "$@"
 fi
