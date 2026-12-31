@@ -14,6 +14,40 @@ Newesis Sample Frontend is a simple React frontend web application. It uses the 
 
 Run `yarn` and then `yarn start`
 
+## Container image
+
+`ghcr.io/newesissrl/newesis-sample-frontend:<version>`, for amd64 and arm64. Every push to `main` publishes a version and deploys it to newesis.com and mzinga.io. The site is configured when the container starts, with `TENANT`, `TITLE`, `DESCRIPTION` and the `REACT_APP_*` variables:
+
+```bash
+docker run -p 3000:3000 -e REACT_APP_API_BASE_URL=https://api.example.com -e TITLE="My site" ghcr.io/newesissrl/newesis-sample-frontend:<version>
+```
+
+The image holds nginx and the built pages, without Node. It runs as user 101 and writes only to `/tmp`, so it also works with a read-only file system:
+
+```bash
+docker run --read-only --tmpfs /tmp --cap-drop ALL -p 3000:3000 ghcr.io/newesissrl/newesis-sample-frontend:<version>
+```
+
+## Helm chart
+
+The chart is in `helm/`. `exposure.type` decides how the site is reached:
+
+| `exposure.type` | What the chart creates |
+| --- | --- |
+| `ingress` (default, used by newesis.com and mzinga.io) | An Ingress |
+| `gateway` | An HTTPRoute of the Gateway API. Set `exposure.gateway.parentRefs`; the Gateway's listener holds the certificate |
+| `none` | Only the Service |
+
+```yaml
+exposure:
+  type: gateway
+  gateway:
+    parentRefs:
+      - name: example-gateway
+        namespace: gateway-system
+        sectionName: https
+```
+
 ## Live alerts (Mzinga 2.0)
 
 Alerts are shown as they're published, over Socket.IO to `REACT_APP_WS_BASE_URL`. The site works with both back ends:
