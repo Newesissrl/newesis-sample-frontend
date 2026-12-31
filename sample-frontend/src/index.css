@@ -1,0 +1,120 @@
+:root {
+  --swiper-navigation-color: white;
+  --toastify-toast-min-height: 120px;
+  --toastify-toast-width: 50%;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind colors;
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+@layer base {
+  body {
+    @apply bg-light_black text-white;
+  }
+
+  img {
+    @apply object-cover w-full h-full select-none;
+  }
+}
+
+@layer components {
+  /* Header, contents and footer share the same edges. */
+  .page-width {
+    @apply w-full max-w-[1280px] mx-auto px-4;
+  }
+
+  .page-title {
+    @apply text-3xl md:text-5xl font-bold py-6 md:py-8 break-words;
+  }
+
+  /* The image of a story next to its text, or above it on a small display. */
+  .story-image {
+    @apply col-span-12 md:col-span-5 lg:col-span-4 md:sticky md:top-4 self-start;
+  }
+
+  .story-text {
+    @apply col-span-12 md:col-span-7 lg:col-span-8 max-w-[50rem] min-w-0;
+  }
+}
+html {
+  font-family:
+    Roboto,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji";
+}
+
+/* The arrows stay readable on every image, at half its height. */
+.swiper .swiper-button-prev,
+.swiper .swiper-button-next {
+  box-sizing: border-box;
+  top: calc(50% - 24px);
+  width: 40px;
+  height: 40px;
+  padding: 11px;
+  border-radius: 50%;
+  background: rgb(25 25 27 / 0.75);
+}
+.swiper .swiper-button-disabled {
+  display: none;
+}
+
+.body-cols + .body-cols {
+  @apply pt-4 pb-4;
+}
+
+.body-cols a {
+  @apply underline underline-offset-2;
+}
+
+form input,
+form textarea,
+form select {
+  @apply text-black;
+}
+
+.Toastify__toast-container {
+  min-width: 50%;
+}
+
+.body-cols p {
+  @apply mb-4;
+}
+
+.body-cols ul,
+.body-cols ol {
+  @apply mb-4 pl-5 list-disc;
+}
+.body-cols ol {
+  @apply list-decimal;
+}
+.body-cols li {
+  @apply mb-2;
+}
+
+.body-cols {
+  overflow-wrap: anywhere;
+}
+
+.body-cols h1,
+.body-cols h2,
+.body-cols h3 {
+  @apply mt-6 mb-2 text-2xl font-bold;
+}
+.body-cols h4,
+.body-cols h5,
+.body-cols h6 {
+  @apply mt-4 mb-2 text-xl font-bold;
+}

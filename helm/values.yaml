@@ -1,3 +1,7 @@
+# Which site runs: sample (image newesis-sample-frontend, configured with
+# tenant.site) or newesis (image newesis-frontend, which needs only tenant.name).
+# Set sampleFrontend.image to the image of the same site.
+site: sample
 basedns: "mzinga.io"
 tenant:
   name: "newesiscorporate"

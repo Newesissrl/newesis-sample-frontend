@@ -1,0 +1,68 @@
+/* What the site adds to the design: images and videos in a story, live alerts. */
+.attached {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.attached img {
+  width: 100%;
+}
+.alert {
+  position: fixed;
+  z-index: 60;
+  top: 92px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(760px, 100% - 32px);
+  max-height: calc(100svh - 120px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 24px;
+  align-items: start;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--rule);
+  border-left: 10px solid var(--blue);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(27, 25, 24, 0.28);
+}
+.alert.success {
+  border-left-color: #2e7d4f;
+}
+.alert.warning {
+  border-left-color: #c98a00;
+}
+.alert.error {
+  border-left-color: #b3261e;
+}
+.alert h2 {
+  font-size: var(--t-h3);
+}
+.alert img {
+  max-height: 220px;
+  width: auto;
+  border-radius: var(--r-s);
+}
+.alert .txt,
+.alert img {
+  grid-column: 1/-1;
+}
+.alert button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.alert button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+@media print {
+  .alert {
+    display: none;
+  }
+}

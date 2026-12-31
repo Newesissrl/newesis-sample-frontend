@@ -3,7 +3,9 @@ on:
   push:
 
 env:
-  GITHUB_IMAGE: ghcr.io/newesissrl/newesis-sample-frontend
+  # mzinga.io runs the sample frontend, newesis.com its own one.
+  SAMPLE_IMAGE: ghcr.io/newesissrl/newesis-sample-frontend
+  NEWESIS_IMAGE: ghcr.io/newesissrl/newesis-frontend
 
 jobs:
   gitversion:
@@ -68,11 +70,14 @@ jobs:
     outputs:
       tagVersion: ${{ env.GitVersion_FullSemVer }}
 
-  test:
+  test-sample-frontend:
     runs-on: ubuntu-latest
     if: "!contains(github.event.head_commit.message, '[skip build]')"
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: sample-frontend
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -82,10 +87,35 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn test --watchAll=false
 
+  test-newesis-frontend:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip build]')"
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: newesis-frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm test
+
   build-and-push-image:
     runs-on: ubuntu-latest
-    needs: [gitversion, test]
+    needs: [gitversion, test-sample-frontend, test-newesis-frontend]
     if: "!contains(github.event.head_commit.message, '[skip build]')"
+    strategy:
+      matrix:
+        include:
+          - folder: sample-frontend
+            image: newesis-sample-frontend
+            newesisRegistryImage: ${{ vars.IMAGE_NAME }}
+          - folder: newesis-frontend
+            image: newesis-frontend
+            newesisRegistryImage: newesis/website/newesis-frontend
     permissions:
       contents: read
       packages: write
@@ -114,7 +144,7 @@ jobs:
       - name: Build the image for amd64 and arm64, and push it to both registries
         uses: docker/build-push-action@v7
         with:
-          context: .
+          context: ${{ matrix.folder }}
           platforms: linux/amd64,linux/arm64
           push: ${{ env.PUBLISH == 'true' }}
           labels: |
@@ -122,23 +152,8 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=${{ needs.gitversion.outputs.tagVersion }}
           tags: |
-            ${{ env.GITHUB_IMAGE }}:${{ needs.gitversion.outputs.tagVersion }}
-            ${{ vars.NEWESIS_CONTAINER_REGISTRY_NAME }}/${{ vars.IMAGE_NAME }}:${{ needs.gitversion.outputs.tagVersion }}
-
-  # The cluster pulls without a login. GitHub makes a new package private: until
-  # somebody makes it public, stop here instead of deploying pods that can't start.
-  image-is-public:
-    runs-on: ubuntu-latest
-    needs: [gitversion, build-and-push-image]
-    if: "!contains(github.event.head_commit.message, '[skip deploy]') && github.ref == 'refs/heads/main'"
-    permissions: {}
-    steps:
-      - name: Pull the image without a login
-        run: |
-          docker pull "$GITHUB_IMAGE:${{ needs.gitversion.outputs.tagVersion }}" || {
-            echo "::error::$GITHUB_IMAGE can't be pulled without a login. Make the package public (package settings, Change visibility), then run the failed jobs again."
-            exit 1
-          }
+            ghcr.io/newesissrl/${{ matrix.image }}:${{ needs.gitversion.outputs.tagVersion }}
+            ${{ vars.NEWESIS_CONTAINER_REGISTRY_NAME }}/${{ matrix.newesisRegistryImage }}:${{ needs.gitversion.outputs.tagVersion }}
 
   tagRepo:
     runs-on: ubuntu-latest
@@ -160,10 +175,18 @@ jobs:
       id-token: write
     runs-on: ubuntu-latest
     environment: newesis-frontend
-    needs: [gitversion, image-is-public]
+    needs: [gitversion, build-and-push-image]
     if: "!contains(github.event.head_commit.message, '[skip deploy]') && github.ref == 'refs/heads/main'"
     steps:
       - uses: actions/checkout@v4
+      # The cluster pulls without a login. GitHub makes a new package private: until
+      # somebody makes it public, stop here instead of deploying pods that can't start.
+      - name: Pull the image without a login
+        run: |
+          docker pull "$NEWESIS_IMAGE:${{ needs.gitversion.outputs.tagVersion }}" || {
+            echo "::error::$NEWESIS_IMAGE can't be pulled without a login. Make the package public (package settings, Change visibility), then run the failed jobs again."
+            exit 1
+          }
       - name: Azure CLI script
         uses: azure/CLI@v1
         with:
@@ -179,7 +202,7 @@ jobs:
             az aks install-cli
             az aks get-credentials --resource-group ${{ vars.RESOURCE_GROUP }} --name ${{ vars.CLUSTER_NAME }} --admin
             helm dependency build ${{ vars.CHART_PATH }}
-            helm upgrade -i -n ${{ vars.DEPLOY_NAMESPACE }} --create-namespace newesis-frontend ${{ vars.CHART_PATH }} --set sampleFrontend.imageTag=${{ needs.gitversion.outputs.tagVersion }},sampleFrontend.image=${{ env.GITHUB_IMAGE }},tenant.site.formPage.type="story",tenant.site.formPage.title="Work with Us",tenant.site.formPage.storySlug="work-with-us"
+            helm upgrade -i -n ${{ vars.DEPLOY_NAMESPACE }} --create-namespace newesis-frontend ${{ vars.CHART_PATH }} --set site=newesis,sampleFrontend.imageTag=${{ needs.gitversion.outputs.tagVersion }},sampleFrontend.image=${{ env.NEWESIS_IMAGE }}
 
   deployMzingaFE:
     permissions:
@@ -188,10 +211,18 @@ jobs:
       id-token: write
     runs-on: ubuntu-latest
     environment: newesis-frontend
-    needs: [gitversion, image-is-public]
+    needs: [gitversion, build-and-push-image]
     if: "!contains(github.event.head_commit.message, '[skip deploy]') && github.ref == 'refs/heads/main'"
     steps:
       - uses: actions/checkout@v4
+      # The cluster pulls without a login. GitHub makes a new package private: until
+      # somebody makes it public, stop here instead of deploying pods that can't start.
+      - name: Pull the image without a login
+        run: |
+          docker pull "$SAMPLE_IMAGE:${{ needs.gitversion.outputs.tagVersion }}" || {
+            echo "::error::$SAMPLE_IMAGE can't be pulled without a login. Make the package public (package settings, Change visibility), then run the failed jobs again."
+            exit 1
+          }
       - name: Azure CLI script
         uses: azure/CLI@v1
         with:
@@ -207,4 +238,4 @@ jobs:
             az aks install-cli
             az aks get-credentials --resource-group ${{ vars.RESOURCE_GROUP }} --name ${{ vars.CLUSTER_NAME }} --admin
             helm dependency build ${{ vars.CHART_PATH }}
-            helm upgrade -i -n ${{ vars.MZINGA_DEPLOY_NAMESPACE }} --create-namespace mzinga-frontend ${{ vars.CHART_PATH }} --set sampleFrontend.imageTag=${{ needs.gitversion.outputs.tagVersion }},sampleFrontend.image=${{ env.GITHUB_IMAGE }},sampleFrontend.hostName="www.mzinga.io",tenant.name=mzinga,tenant.site.title="Mzinga.io - Your Data API - by Newesis srl",tenant.site.description="Mzinga.io - HeadlessCMS - Backend as a Service",tenant.site.titleSuffix="Mzinga.io by Newesis Srl",tenant.site.cardLists="product=Mzinga.io Product||services=Mzinga.io Services",tenant.site.topCardList.title="Mzinga.io Product",tenant.site.bottomCardList.title="Mzinga.io Services",tenant.site.topCardList.tag="product",tenant.site.bottomCardList.tag="services",tenant.site.topPage.title="About Mzinga.io",tenant.site.formPage.title="Request Info",tenant.site.topPage.slug="mzingaio-technical-deep-dive",tenant.site.topPage.uri="/mzingaio-technical-deep-dive"
+            helm upgrade -i -n ${{ vars.MZINGA_DEPLOY_NAMESPACE }} --create-namespace mzinga-frontend ${{ vars.CHART_PATH }} --set sampleFrontend.imageTag=${{ needs.gitversion.outputs.tagVersion }},sampleFrontend.image=${{ env.SAMPLE_IMAGE }},sampleFrontend.hostName="www.mzinga.io",tenant.name=mzinga,tenant.site.title="Mzinga.io - Your Data API - by Newesis srl",tenant.site.description="Mzinga.io - HeadlessCMS - Backend as a Service",tenant.site.titleSuffix="Mzinga.io by Newesis Srl",tenant.site.cardLists="product=Mzinga.io Product||services=Mzinga.io Services",tenant.site.topCardList.title="Mzinga.io Product",tenant.site.bottomCardList.title="Mzinga.io Services",tenant.site.topCardList.tag="product",tenant.site.bottomCardList.tag="services",tenant.site.topPage.title="About Mzinga.io",tenant.site.formPage.title="Request Info",tenant.site.topPage.slug="mzingaio-technical-deep-dive",tenant.site.topPage.uri="/mzingaio-technical-deep-dive"

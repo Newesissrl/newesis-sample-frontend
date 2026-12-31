@@ -1,0 +1,22 @@
+{
+  "name": "newesis-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The web site of Newesis, with its contents from Mzinga",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "format": "prettier --write src test public/assets/js/alerts.js public/assets/css/extra.css"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}
