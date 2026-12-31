@@ -44,6 +44,31 @@ const form = {
   confirmationMessage: [p('Thanks "a lot"')],
 };
 
+const media = (filename, more = {}) => ({
+  url: `https://api.example.com/uploads/media/${filename}`,
+  filename,
+  width: 1000,
+  height: 1000,
+  fit: "cover",
+  gravity: "auto",
+  trim: "0;0;0;0",
+  background: "transparent",
+  ...more,
+});
+
+const video = (name, publishDate, tag = "homepagevideo") => ({
+  url: `https://api.example.com/uploads/videos/${name}.mp4`,
+  mimeType: "video/mp4",
+  tags: [{ slug: tag }],
+  publishDate,
+  thumb: media(`${name}.png`),
+});
+const videos = [
+  video("Old one", "2026-01-01T10:00:00.000Z"),
+  video("The new one", "2026-02-01T10:00:00.000Z"),
+  video("Another", "2026-03-01T10:00:00.000Z", "projects"),
+];
+
 const stories = () => [
   story("last-person", ["people"], { publishDate: "2026-09-09T10:00:00.000Z" }),
   story("second-person", ["people", "order-020"]),
@@ -56,7 +81,10 @@ const stories = () => [
     ],
   }),
   story("a-service", ["services"]),
-  story("a-client", ["projects"], { summary: "A client" }),
+  story("a-client", ["projects"], {
+    summary: "A client",
+    thumb: media("A&B.png", { background: "black", fit: "crop" }),
+  }),
   story("a-podcast", ["projects"], {
     body: [
       content([p("A podcast")]),
@@ -114,16 +142,15 @@ const stories = () => [
   }),
   story("private-one", ["services"], { isPrivate: true }),
   story("rauno-de-pasquale", ["people"], {
-    thumb: {
-      url: "https://api.example.com/uploads/media/changed.png",
-      width: 10,
-      height: 20,
-      filename: "changed.png",
-    },
+    thumb: media("rauno.png", { gravity: "0.5x0.3", trim: "1;2;3;4" }),
   }),
 ];
 
 export const contents = () => ({
-  en: arrange([...stories(), story("only-english", ["services"])], [form]),
-  it: arrange(stories(), [form]),
+  en: arrange(
+    [...stories(), story("only-english", ["services"])],
+    [form],
+    videos,
+  ),
+  it: arrange(stories(), [form], videos),
 });

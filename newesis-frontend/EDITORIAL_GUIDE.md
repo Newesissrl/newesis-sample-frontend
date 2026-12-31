@@ -69,12 +69,16 @@ The order is by **last update**: the story published most recently comes first, 
 
 **Links.** You can paste the address of another story of the site. In a paragraph of its own, it shows the title of that story, and opens it in the reader's language.
 
-**Images.** At least 1200 pixels wide, with a description (`alt`). The site makes the lighter copies.
+**Images.** All of them come from Mzinga: change the image of a story, publish, and the site shows the new one in the card and in the page. Upload them at least 1200 pixels wide. The site makes the lighter copies.
 
-- People: a vertical portrait, with the face in the upper half.
-- Clients: the logo, on a white background. For a white logo, set the `background` of the image to `black`.
-- mzinga.io: square images. They are shown whole on every display, so check any words drawn in them.
-- The image of a story is also the one in its card. When you replace it, the site shows the new one.
+- **People:** any photo where the face is large enough. The site cuts it upright around the face. If the cut is wrong, set *Gravity* in the image: `0.5x0.3` keeps the middle, a third from the top.
+- **Clients:** the logo as it is. The site removes the empty space around it. The card is white; for a white logo, set *Background* to `black`.
+- **Services and other pages:** a horizontal photo. To show a logo whole instead of filling the card, set *Fit* to `pad`.
+- **Trim** cuts pixels off the sides (top;right;bottom;left), for photos only.
+- **mzinga.io:** square images. They are shown whole on every display, so check any words drawn in them.
+- **Description** (`alt`): say what is in the picture, for people who can't see it.
+
+**Video of the home page** (www.newesis.com). It is in **Videos**, with the tag `homepagevideo`. If several are published, the site shows the one with the latest publish date. Its image is what people see before it starts. Without one, the home page has no video.
 
 ### How the body becomes a page on www.newesis.com
 

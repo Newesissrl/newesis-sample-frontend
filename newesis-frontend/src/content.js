@@ -23,16 +23,15 @@ export const placeOf = (story) => {
 export const byPlace = (a, b) => {
   const [placeA, placeB] = [placeOf(a), placeOf(b)];
   if (placeA !== placeB) return placeA - placeB;
-  return (
-    (b.publishDate || "").localeCompare(a.publishDate || "") ||
-    a.title.localeCompare(b.title)
-  );
+  return dateOf(b).localeCompare(dateOf(a)) || a.title.localeCompare(b.title);
 };
+
+const dateOf = (item) => item.publishDate || item.createdAt || "";
 
 const isPage = (story) => hasTag(story, "pages");
 
 /** The contents of one language, sorted and grouped the way pages use them. */
-export const arrange = (stories, forms) => {
+export const arrange = (stories, forms, videos = []) => {
   const shown = stories
     .filter((story) => story.slug && story.title && !story.isPrivate)
     .map((story) => ({
@@ -52,6 +51,10 @@ export const arrange = (stories, forms) => {
     projects: tagged("projects"),
     jobs: shown.filter((story) => hasTag(story, "jobs")),
     handbooks: tagged("handbook"),
+    // The last published of the videos for the home page.
+    video: videos
+      .filter((video) => hasTag(video, "homepagevideo") && !video.isPrivate)
+      .sort((a, b) => dateOf(b).localeCompare(dateOf(a)))[0],
     forms: new Map(forms.map((form) => [form.id, form])),
     // Links and old addresses use the ID, too.
     find: (slugOrId) =>
@@ -78,11 +81,9 @@ const read = async (collection, locale) => {
 const load = async () => {
   const languages = await Promise.all(
     LOCALES.map(async (locale) => {
-      const [stories, forms] = await Promise.all([
-        read("stories", locale),
-        read("forms", locale),
-      ]);
-      return [locale, arrange(stories, forms)];
+      const collections = ["stories", "forms", "videos"];
+      const all = collections.map((name) => read(name, locale));
+      return [locale, arrange(...(await Promise.all(all)))];
     }),
   );
   const contents = Object.fromEntries(languages);

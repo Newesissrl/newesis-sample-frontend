@@ -5,7 +5,13 @@ import { html } from "./html.js";
 import * as icons from "./icons.js";
 import { countriesOf } from "./countries.js";
 import { config } from "./config.js";
-import { fromMzinga, imageOf, previewOf } from "./images.js";
+import {
+  addressOf,
+  imageOf,
+  posterOf,
+  previewOfStory,
+  whole,
+} from "./images.js";
 import { FORM_PATH, createLinks, pathOf } from "./links.js";
 import {
   createPrinter,
@@ -95,7 +101,7 @@ const describe = (story, more = {}) => ({
   title: story.title,
   description: story.summary || story.title,
   path: pathOf(story),
-  preview: previewOf(story),
+  preview: previewOfStory(story),
   ...more,
 });
 
@@ -105,8 +111,8 @@ ${parts}
 
 // Home and lists
 
-const serviceCard = (story, { locale, to }) => {
-  const picture = imageOf(story, locale);
+const serviceCard = (story, { to }) => {
+  const picture = imageOf(story);
   return html`<a class="svc" href="${to(pathOf(story))}">${
     picture &&
     html`<div class="svc-ph${picture.logo && " logo"}">${image(picture, {
@@ -116,8 +122,8 @@ const serviceCard = (story, { locale, to }) => {
   }<div class="svc-tx"><h3>${story.title}</h3>${go}<p>${story.summary}</p></div></a>`;
 };
 
-const personCard = (story, { locale, to }, look = "") => {
-  const picture = imageOf(story, locale, { portrait: true });
+const personCard = (story, { to }, look = "") => {
+  const picture = imageOf(story, { upright: true });
   return html`<a class="per${look}" href="${to(pathOf(story))}"><div class="per-ph">${
     picture &&
     image(picture, {
@@ -126,13 +132,13 @@ const personCard = (story, { locale, to }, look = "") => {
   }</div><div class="per-tx"><h3>${personName(story)}</h3>${go}<p>${story.summary}</p></div></a>`;
 };
 
-const logo = (story, locale, alt = "") => {
-  const picture = imageOf(story, locale);
+const logo = (story, alt = "") => {
+  const picture = imageOf(story);
   return picture && { picture, tag: image(picture, { sizes: "262px", alt }) };
 };
 
-const projectCard = (story, { locale, to }) => {
-  const mark = logo(story, locale);
+const projectCard = (story, { to }) => {
+  const mark = logo(story);
   const sub = subtitle(story);
   return html`<a class="prj" href="${to(pathOf(story))}"><div class="prj-lg" style="background:${mark?.picture.background || "#fff"}">${mark?.tag}</div><div class="prj-tx"><div><h3>${story.title}</h3>${
     sub && html`<p>${sub}</p>`
@@ -141,7 +147,7 @@ const projectCard = (story, { locale, to }) => {
 
 export const home = (site) => {
   const { t, to, contents } = site;
-  const { services, persons, positions, projects } = contents;
+  const { services, persons, positions, projects, video } = contents;
   const dots = Math.max(0, services.length - 1);
   return {
     path: "/",
@@ -154,7 +160,7 @@ export const home = (site) => {
 <p class="sub">${t.intro}</p>
 <div class="btns">${button("#services", t.services, { look: "down", icon: icons.down })}${button(to("/story/work-with-us"), t.workWithUs, { look: "line" })}</div>
 </div><div class="nmark">${icons.mark}${point("left:15.8%;top:88%")}</div></div></section>
-<section class="sec paper flush rel" data-line="${BLUE}" style="padding-bottom:clamp(110px,12vw,180px)"><div class="wrap"><div class="frame"><video controls muted loop playsinline preload="none" data-auto poster="/assets/img/video-poster.webp" aria-label="${t.videoLabel}"><source src="/assets/video/newesis-corporate-video.mp4" type="video/mp4"></video></div></div>
+<section class="sec paper flush rel" data-line="${BLUE}" style="padding-bottom:clamp(110px,12vw,180px)">${video && html`<div class="wrap"><div class="frame"><video controls muted loop playsinline preload="none" data-auto${posterOf(video) && html` poster="${posterOf(video)}"`} aria-label="${t.videoLabel}"><source src="${addressOf(video.url)}" type="${video.mimeType}"></video></div></div>`}
 ${point("left:0;bottom:62px", "x")}${point("right:var(--edge);bottom:62px", "y")}</section>
 <section class="sec blue rel" id="services" data-line="${WHITE}"><div class="wrap"><h2 class="h2 run">${t.services}</h2>
 <div class="svc-grid">${point("left:0;top:calc(clamp(76px,10.4vw,156px)*-.5)", "x")}${point("left:50%;top:0", "y")}${services.map(
@@ -205,7 +211,7 @@ export const clients = (site) => {
 // Stories
 
 const person = (story, site) => {
-  const { t, to, print, locale, contents } = site;
+  const { t, to, print, contents } = site;
   const blocks = withoutSummary(columnsOf(story).flatMap(withoutGaps), story);
   const quotes = blocks.filter((block) => block.type === "quote");
   const others = blocks.filter((block) => block.type !== "quote");
@@ -218,7 +224,7 @@ const person = (story, site) => {
         back: { href: `${to("/")}#people`, label: t.people },
         title: personName(story),
         sub: story.summary,
-        picture: imageOf(story, locale),
+        picture: imageOf(story),
       }),
       html`<section class="sec paper rel" data-line="${BLUE}"><div class="wrap">${
         others.length > 0 && introduction(others, print)
@@ -258,11 +264,11 @@ const attachments = (story, { t }) =>
       content =
         id && html`<div class="ep-v">${player(id, story.title, t)}</div>`;
     } else if (block.media?.url) {
-      content = image(fromMzinga(block.media), {
+      content = image(whole(block.media), {
         sizes: "(max-width: 1240px) 92vw, 1200px",
       });
     } else if (block.video?.url) {
-      content = html`<video controls playsinline preload="metadata" src="${block.video.url}"></video>`;
+      content = html`<video controls playsinline preload="metadata" src="${addressOf(block.video.url)}"></video>`;
     }
     return content && html`<div class="frame attached">${content}</div>`;
   });
@@ -305,7 +311,7 @@ const episodes = (story, { t, print }) => {
 };
 
 const project = (story, site) => {
-  const { t, to, print, locale, contents } = site;
+  const { t, to, print, contents } = site;
   const podcast = blockKinds(story).has("oembed");
   const blocks = podcast
     ? withoutGaps(columnsOf(story)[0] || [])
@@ -342,7 +348,7 @@ const project = (story, site) => {
         back: { href: to("/projects"), label: t.clients },
         title: story.title,
         sub: subtitle(story),
-        picture: imageOf(story, locale),
+        picture: imageOf(story),
       }),
       html`<section class="sec paper rel" data-line="${BLUE}"><div class="wrap">${words}${!podcast && attachments(story, site)}${published(story, site)}</div></section>`,
       next(story, contents.projects, t.nextProject, site),
@@ -367,7 +373,7 @@ const internalLink = (blocks, print) => {
 
 /** Services, and every story without a kind of its own. */
 const article = (story, site, { back, after }) => {
-  const { print, locale } = site;
+  const { print } = site;
   const columns = columnsOf(story);
   const parts = columns.map((blocks) => titled(blocks) || withoutGaps(blocks));
   if (Array.isArray(parts[0])) parts[0] = withoutSummary(parts[0], story);
@@ -388,7 +394,7 @@ const article = (story, site, { back, after }) => {
         back,
         title: story.title,
         sub: subtitle(story),
-        picture: imageOf(story, locale),
+        picture: imageOf(story),
       }),
       html`<section class="sec paper flush rel" data-line="${BLUE}"><div class="wrap">${plain.map(
         (blocks, i) =>
@@ -429,7 +435,7 @@ const service = (story, site) =>
   });
 
 const job = (story, site) => {
-  const { t, to, print, locale } = site;
+  const { t, to, print } = site;
   const facts = [];
   const sections = [];
   let invitation = null;
@@ -479,7 +485,7 @@ const job = (story, site) => {
             ({ label, value }) =>
               html`<div><dt>${label}</dt><dd>${value}</dd></div>`,
           )}</dl>`,
-        picture: imageOf(story, locale),
+        picture: imageOf(story),
       }),
       html`<section class="sec paper rel" data-line="${BLUE}"><div class="wrap">${sections.map(
         ({ title, body }) =>
@@ -495,7 +501,7 @@ const job = (story, site) => {
 };
 
 const handbook = (story, site) => {
-  const { t, to, print, locale } = site;
+  const { t, to, print } = site;
   const chapters = columnsOf(story)
     .map((blocks) => titled(blocks) || { title: "", body: withoutGaps(blocks) })
     .map(({ title, body }) => ({
@@ -519,7 +525,7 @@ const handbook = (story, site) => {
         back: { href: to("/about-us"), label: t.aboutUs },
         title: story.title,
         sub: subtitle(story),
-        picture: imageOf(story, locale),
+        picture: imageOf(story),
       }),
       html`<section class="sec paper flush rel" data-line="${BLUE}"><div class="wrap book"><nav class="toc" aria-label="${t.contents}">${chapters.map(
         ({ title }, i) => title && html`<a href="#c${i + 1}">${title}</a>`,
@@ -554,10 +560,10 @@ ${opening({ title: story.title })}<section class="sec paper flush rel"><div clas
 // About us
 
 const strip = (site) => {
-  const { t, to, locale, contents } = site;
+  const { t, to, contents } = site;
   const logos = (hidden) =>
     contents.projects.map((story) => {
-      const mark = logo(story, locale, hidden ? "" : story.title);
+      const mark = logo(story, hidden ? "" : story.title);
       return (
         mark &&
         html`<li><a href="${to(pathOf(story))}" style="background:${mark.picture.background || "#fff"}"${hidden && html` tabindex="-1"`}>${mark.tag}</a></li>`
@@ -579,7 +585,7 @@ const nested = ({ title, body }) => {
 };
 
 const about = (story, site) => {
-  const { t, to, print, locale } = site;
+  const { t, to, print } = site;
   const sections = [];
   const flush = (body) =>
     html`<section class="sec paper flush rel" data-line="${BLUE}">${body}</section>`;
@@ -688,7 +694,7 @@ ${strip(site)}`),
       opening({
         title: story.title,
         sub: subtitle(story),
-        picture: imageOf(story, locale),
+        picture: imageOf(story),
       }),
       flush(html`<div class="wrap">${top}</div>`),
       sections,
@@ -816,7 +822,7 @@ const position = ({ title, body }, { t, print }) => {
 };
 
 const careers = (story, site) => {
-  const { t, print, locale, contents } = site;
+  const { t, print, contents } = site;
   const [intro = [], ...columns] = columnsOf(story).map(withoutGaps);
   const lead = (blocks, style) =>
     blocks.map(
@@ -880,7 +886,7 @@ const careers = (story, site) => {
         after:
           contents.jobs.length > 0 &&
           html`<div class="btns" style="margin-top:32px">${button("#positions", t.openPositions, { look: "down", icon: icons.down })}</div>`,
-        picture: imageOf(story, locale),
+        picture: imageOf(story),
       }),
       html`<section class="sec paper flush rel" data-line="${BLUE}"><div class="wrap">${introduction(intro, print)}</div></section>`,
       sections,

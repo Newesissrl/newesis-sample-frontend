@@ -1,4 +1,5 @@
 import { html, raw } from "./html.js";
+import { previewOf } from "./images.js";
 import * as icons from "./icons.js";
 import {
   DEFAULT_LOCALE,
@@ -51,7 +52,7 @@ const languages = (page, { locale, t }, style) =>
       )}" lang="${other}" hreflang="${other}"${other === locale && raw(' aria-current="true"')}>${other}</a>`,
   )}</div>`;
 
-const head = (page, { locale, t, siteUrl, version, wsUrl }) => {
+const head = (page, { locale, t, contents, siteUrl, version, wsUrl }) => {
   const title = page.fullTitle || `${page.title} | ${TITLE_SUFFIX}`;
   const address = (other) =>
     siteUrl + pathIn(other, page.path).replace(/^\/$/, "/");
@@ -74,7 +75,7 @@ ${
       }`
 }
 <meta property="og:type" content="website"><meta property="og:site_name" content="Newesis Srl"><meta property="og:locale" content="${t.ogLocale}">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${page.description}"><meta property="og:url" content="${address(locale)}"><meta property="og:image" content="${siteUrl}${page.preview || "/assets/img/og-newesis.jpg"}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${page.description}"><meta property="og:url" content="${address(locale)}"><meta property="og:image" content="${page.preview || previewOf(contents?.video?.thumb) || `${siteUrl}/assets/img/icon-512.png`}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f3f3f3">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/css/site.css?v=${version}"><link rel="stylesheet" href="/assets/css/extra.css?v=${version}">

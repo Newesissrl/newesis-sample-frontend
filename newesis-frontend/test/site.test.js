@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { createStore } from "../src/content.js";
 import { respond, sitemap } from "../src/site.js";
@@ -110,18 +111,36 @@ test("images and videos in a story", () => {
   const { body } = get("/story/with-media");
   assert.match(
     body,
-    /src="[^"]*\/cdn-cgi\/image\/w=960,[^"]*\/uploads\/media\/in\.png"/,
+    /src="[^"]*\/cdn-cgi\/image\/w=1440,[^"]*\/uploads\/media\/in\.png"/,
   );
   assert.match(body, /in\.png 480w,.*" width="5" height="5" alt="In"/);
   assert.equal(body.match(/data-yt=/g).length, 1);
 });
 
-test("the image of the design, unless the editors changed it", () => {
+test("images are the ones of the stories, in the shape of their place", () => {
+  const { body } = get("/");
   assert.match(
-    get("/story/rauno-de-pasquale").body,
-    /uploads\/media\/changed\.png/,
+    body,
+    /w=880,h=1078,fit=cover,g=0\.5x0\.3,trim=1;2;3;4,format=auto\/uploads\/media\/rauno\.png/,
+  );
+  assert.match(
+    body,
+    /background:#000"><img src="[^"]*trim=border,format=auto\/uploads\/media\/A&amp;B\.png"/,
   );
   assert.match(get("/story/new-kind").body, /uploads\/media\/new\.png/);
+  assert.doesNotMatch(body, /src="\/assets\/img/);
+});
+
+test("the home page has the last published of its videos", () => {
+  const { body } = get("/");
+  assert.match(body, /<source src="[^"]*\/The%20new%20one\.mp4"/);
+  assert.match(body, /poster="[^"]*\/The%20new%20one\.png"/);
+  assert.doesNotMatch(body, /Another|Old%20one/);
+});
+
+test("the site has no images of the contents", () => {
+  const images = readdirSync(new URL("../public/assets/img", import.meta.url));
+  assert.ok(images.every((name) => name.startsWith("icon")));
 });
 
 test("without contents the site says so", () => {

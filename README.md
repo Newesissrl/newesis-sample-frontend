@@ -28,7 +28,7 @@ Every push to `main` publishes a version of both images, for amd64 and arm64, an
 
 ## The Newesis site
 
-The server reads the stories and the forms from the API, keeps them in memory and reads them again every minute. When the API doesn't answer, the site goes on with the last copy.
+The server reads the stories, the forms and the video of the home page from the API, keeps them in memory and reads them again every minute. When the API doesn't answer, the site goes on with the last copy.
 
 | Variable | Default | |
 | --- | --- | --- |
@@ -37,6 +37,8 @@ The server reads the stories and the forms from the API, keeps them in memory an
 | `SITE_URL` | `https://www.newesis.com` | The public address, for search engines |
 | `CACHE_SECONDS` | `60` | How long the contents are used before reading them again |
 | `PORT` | `3000` | |
+
+All the images of the contents come from Mzinga, through the image service of Cloudflare (`/cdn-cgi/image/`) that makes each size. The repository has only the icons and the fonts.
 
 English is at `/`, Italian at `/it`. `/probes/ready` answers `200` once the contents are there. The image runs as user 101 and writes nothing.
 

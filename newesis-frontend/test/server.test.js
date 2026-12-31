@@ -53,16 +53,6 @@ test("an address with two slashes stays on this site", async () => {
   assert.equal(response.headers.location, "/example.com");
 });
 
-test("a video in parts", async () => {
-  const video = `${base}/assets/video/newesis-corporate-video.mp4`;
-  const ask = (Range) => fetch(video, { headers: { Range } });
-  const part = await ask("bytes=2-5");
-  assert.equal(part.status, 206);
-  assert.match(part.headers.get("content-range"), /^bytes 2-5\/\d+$/);
-  assert.equal((await part.arrayBuffer()).byteLength, 4);
-  assert.equal((await ask("bytes=999999999-")).status, 416);
-});
-
 test("pages have a policy without scripts of others", async () => {
   const response = await fetch(base);
   const policy = response.headers.get("content-security-policy");
