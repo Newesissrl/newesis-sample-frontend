@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-yarn format
+(cd sample-frontend && yarn format)
+(cd newesis-frontend && npm run format)

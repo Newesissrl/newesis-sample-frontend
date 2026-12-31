@@ -1,4 +1,8 @@
 {{- if .Values.sampleFrontend.enabled -}}
+{{- $site := .Values.site }}
+{{- if not (has $site (list "sample" "newesis")) }}
+{{- fail (printf "site must be sample or newesis, not %q" $site) }}
+{{- end }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -40,6 +44,14 @@ spec:
             - name: tmp
               mountPath: /tmp
           env:
+            {{- if eq $site "newesis" }}
+            - name: API_BASE_URL
+              value: https://api-{{ .Values.tenant.name }}.{{ .Values.basedns }}
+            - name: WS_BASE_URL
+              value: "wss://ws-{{ .Values.tenant.name }}.{{ .Values.basedns }}"
+            - name: SITE_URL
+              value: https://{{ .Values.sampleFrontend.hostName }}
+            {{- else }}
             - name: REACT_APP_API_BASE_URL
               value: https://api-{{ .Values.tenant.name }}.{{ .Values.basedns }}
             - name: REACT_APP_WS_BASE_URL
@@ -78,6 +90,7 @@ spec:
               value: {{ .Values.tenant.site.title }}
             - name: DESCRIPTION
               value: {{ .Values.tenant.site.description }}
+            {{- end }}
           resources:
             requests:
               cpu: 25m

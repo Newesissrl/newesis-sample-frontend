@@ -1,0 +1,579 @@
+{
+  "accendi-luce-gas": {
+    "src": "img/logo-accendi-luce-gas.webp",
+    "width": 257,
+    "height": 127,
+    "thumb": "ALG.png",
+    "alt": {
+      "en": "Accendi Luce Gas",
+      "it": "Accendi Luce Gas"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "agilelab": {
+    "src": "img/logo-agilelab.webp",
+    "width": 253,
+    "height": 59,
+    "thumb": "agilelab.png",
+    "alt": {
+      "en": "AgileLab",
+      "it": "AgileLab"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "alberto-maghini": {
+    "src": "img/alberto-maghini-900.webp",
+    "width": 900,
+    "height": 1200,
+    "srcset": [
+      ["img/alberto-maghini-440.webp", 440],
+      ["img/alberto-maghini-900.webp", 900]
+    ],
+    "thumb": "alberto.jpeg",
+    "alt": {
+      "en": "Alberto Maghini",
+      "it": "Alberto Maghini"
+    },
+    "og": "img/og-alberto-maghini.jpg"
+  },
+  "alessandro-fileccia": {
+    "src": "img/alessandro-fileccia-900.webp",
+    "width": 900,
+    "height": 1200,
+    "srcset": [
+      ["img/alessandro-fileccia-440.webp", 440],
+      ["img/alessandro-fileccia-900.webp", 900]
+    ],
+    "thumb": "Alessandro.jpeg",
+    "alt": {
+      "en": "Alessandro Fileccia",
+      "it": "Alessandro Fileccia"
+    },
+    "og": "img/og-alessandro-fileccia.jpg"
+  },
+  "ats": {
+    "src": "img/logo-ats.webp",
+    "width": 257,
+    "height": 107,
+    "thumb": "ATS.png",
+    "alt": {
+      "en": "ATS",
+      "it": "ATS"
+    },
+    "logo": true,
+    "background": "#000"
+  },
+  "chili-group": {
+    "src": "img/logo-chili-group.webp",
+    "width": 250,
+    "height": 51,
+    "thumb": "Chili Group.png.png",
+    "alt": {
+      "en": "Chili Group",
+      "it": "Chili Group"
+    },
+    "logo": true,
+    "background": "#ffd60a"
+  },
+  "cloud-architect": {
+    "src": "img/projectplanning-961.webp",
+    "width": 961,
+    "height": 721,
+    "srcset": [
+      ["img/projectplanning-640.webp", 640],
+      ["img/projectplanning-961.webp", 961]
+    ],
+    "thumb": "projectplanning.jpeg",
+    "alt": {
+      "en": "Hands drawing a project plan between two laptops",
+      "it": "Mani che disegnano un piano di progetto tra due portatili"
+    },
+    "og": "img/og-cloud-architect.jpg"
+  },
+  "cloud-engineering-services": {
+    "src": "img/newesisecday-960.webp",
+    "width": 960,
+    "height": 960,
+    "srcset": [
+      ["img/newesisecday-640.webp", 640],
+      ["img/newesisecday-960.webp", 960]
+    ],
+    "thumb": "newesisecday.jpg",
+    "alt": {
+      "en": "Newesis notebook, pen and brochure",
+      "it": "Taccuino, penna e brochure Newesis"
+    },
+    "og": "img/og-cloud-engineering-services.jpg"
+  },
+  "codecloud-by-newesis": {
+    "src": "img/logo-codecloud-by-newesis.webp",
+    "width": 596,
+    "height": 288,
+    "thumb": "Code&Cloud-1.png",
+    "alt": {
+      "en": "Code&Cloud by Newesis",
+      "it": "Code&Cloud by Newesis"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "cto-and-solution-architects-as-a-service": {
+    "src": "img/projectplanning-961.webp",
+    "width": 961,
+    "height": 721,
+    "srcset": [
+      ["img/projectplanning-640.webp", 640],
+      ["img/projectplanning-961.webp", 961]
+    ],
+    "thumb": "projectplanning.jpeg",
+    "alt": {
+      "en": "Hands drawing a project plan between two laptops",
+      "it": "Mani che disegnano un piano di progetto tra due portatili"
+    },
+    "og": "img/og-cto-and-solution-architects-as-a-service.jpg"
+  },
+  "deltatre": {
+    "src": "img/logo-deltatre.webp",
+    "width": 255,
+    "height": 50,
+    "thumb": "d3.png",
+    "alt": {
+      "en": "Deltatre",
+      "it": "Deltatre"
+    },
+    "logo": true,
+    "background": "#000"
+  },
+  "devops-as-a-service": {
+    "src": "img/devops-laptop-books-1240.webp",
+    "width": 1240,
+    "height": 930,
+    "srcset": [
+      ["img/devops-laptop-books-640.webp", 640],
+      ["img/devops-laptop-books-1240.webp", 1240]
+    ],
+    "thumb": "devops-laptop-books.jpg",
+    "alt": {
+      "en": "Laptop with the Newesis slides at the Torino DevOps Meetup, next to The Phoenix Project book",
+      "it": "Portatile con le slide Newesis al Torino DevOps Meetup, accanto al libro The Phoenix Project"
+    },
+    "og": "img/og-devops-as-a-service.jpg"
+  },
+  "devops-engineer": {
+    "src": "img/devops-laptop-infiniteloop-1240.webp",
+    "width": 1240,
+    "height": 930,
+    "srcset": [
+      ["img/devops-laptop-infiniteloop-640.webp", 640],
+      ["img/devops-laptop-infiniteloop-1240.webp", 1240]
+    ],
+    "thumb": "devops-laptop-infiniteloop.jpg",
+    "alt": {
+      "en": "Laptop showing the DevOps loop on a Newesis slide",
+      "it": "Portatile con il ciclo DevOps in una slide Newesis"
+    },
+    "og": "img/og-devops-engineer.jpg"
+  },
+  "enhancers-warranthub": {
+    "src": "img/logo-enhancers-warranthub.webp",
+    "width": 257,
+    "height": 77,
+    "thumb": "enhancers.png",
+    "alt": {
+      "en": "Enhancers - WarrantHub",
+      "it": "Enhancers - WarrantHub"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "harleydikkinson": {
+    "src": "img/logo-harleydikkinson.webp",
+    "width": 257,
+    "height": 70,
+    "thumb": "HDGroup.png",
+    "alt": {
+      "en": "Harley&Dikkinson",
+      "it": "Harley&Dikkinson"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "jusan-network": {
+    "src": "img/logo-jusan-network.webp",
+    "width": 253,
+    "height": 97,
+    "thumb": "Jusan.png",
+    "alt": {
+      "en": "Jusan Network",
+      "it": "Jusan Network"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "managed-cloud-services": {
+    "src": "img/devops-laptop-infiniteloop-1240.webp",
+    "width": 1240,
+    "height": 930,
+    "srcset": [
+      ["img/devops-laptop-infiniteloop-640.webp", 640],
+      ["img/devops-laptop-infiniteloop-1240.webp", 1240]
+    ],
+    "thumb": "devops-laptop-infiniteloop.jpg",
+    "alt": {
+      "en": "Laptop showing the DevOps loop on a Newesis slide",
+      "it": "Portatile con il ciclo DevOps in una slide Newesis"
+    },
+    "og": "img/og-managed-cloud-services.jpg"
+  },
+  "managed-kubernetes-service": {
+    "src": "img/ogr-1240.webp",
+    "width": 1240,
+    "height": 930,
+    "srcset": [
+      ["img/ogr-640.webp", 640],
+      ["img/ogr-1240.webp", 1240]
+    ],
+    "thumb": "ogr.jpg",
+    "alt": {
+      "en": "Meetup at OGR Torino seen through the glass facade",
+      "it": "Meetup alle OGR di Torino visto dalla vetrata"
+    },
+    "og": "img/og-managed-kubernetes-service.jpg"
+  },
+  "marco-antonino": {
+    "src": "img/marco-antonino-525.webp",
+    "width": 525,
+    "height": 640,
+    "srcset": [
+      ["img/marco-antonino-440.webp", 440],
+      ["img/marco-antonino-525.webp", 525]
+    ],
+    "thumb": "me.jpg",
+    "alt": {
+      "en": "Marco Antonino",
+      "it": "Marco Antonino"
+    },
+    "og": "img/og-marco-antonino.jpg"
+  },
+  "mario-attrovio": {
+    "src": "img/mario-attrovio-900.webp",
+    "width": 900,
+    "height": 1200,
+    "srcset": [
+      ["img/mario-attrovio-440.webp", 440],
+      ["img/mario-attrovio-900.webp", 900]
+    ],
+    "thumb": "2026-11-12 17.08.17-1.jpg",
+    "alt": {
+      "en": "Mario Attrovio",
+      "it": "Mario Attrovio"
+    },
+    "og": "img/og-mario-attrovio.jpg"
+  },
+  "math-and-sport": {
+    "src": "img/logo-math-and-sport.webp",
+    "width": 257,
+    "height": 59,
+    "thumb": "M&S.png",
+    "alt": {
+      "en": "Math and Sport",
+      "it": "Math&Sport"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "medea": {
+    "src": "img/logo-medea.webp",
+    "width": 255,
+    "height": 70,
+    "thumb": "Medea.png",
+    "alt": {
+      "en": "MedEA",
+      "it": "MedEA"
+    },
+    "logo": true,
+    "background": "#000"
+  },
+  "mzinga-data-api": {
+    "src": "img/logo-mzinga-data-api.webp",
+    "width": 343,
+    "height": 313,
+    "thumb": "mzinga-scritta-nera-sfondo-trasparente.png",
+    "alt": {
+      "en": "Mzinga",
+      "it": "Mzinga"
+    },
+    "logo": true,
+    "og": "img/og-mzinga-data-api.jpg"
+  },
+  "newesis-handbook": {
+    "src": "img/newesis-gianduiotti-1240.webp",
+    "width": 1240,
+    "height": 930,
+    "srcset": [
+      ["img/newesis-gianduiotti-640.webp", 640],
+      ["img/newesis-gianduiotti-1240.webp", 1240]
+    ],
+    "thumb": "newesis-gianduiotti.jpg",
+    "alt": {
+      "en": "Gianduiotti wrapped with the Newesis logo",
+      "it": "Gianduiotti incartati con il logo Newesis"
+    },
+    "og": "img/og-newesis-handbook.jpg"
+  },
+  "nippon-gases": {
+    "src": "img/logo-nippon-gases.webp",
+    "width": 254,
+    "height": 83,
+    "thumb": "NipponGases.png",
+    "alt": {
+      "en": "Nippon Gases",
+      "it": "Nippon Gases"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "novanext": {
+    "src": "img/logo-novanext.webp",
+    "width": 257,
+    "height": 57,
+    "thumb": "NovaNext.png",
+    "alt": {
+      "en": "NovaNext",
+      "it": "NovaNext"
+    },
+    "logo": true,
+    "background": "#000"
+  },
+  "oversonic-robotics": {
+    "src": "img/logo-oversonic-robotics.webp",
+    "width": 247,
+    "height": 90,
+    "thumb": "Oversonic.png",
+    "alt": {
+      "en": "Oversonic Robotics",
+      "it": "Oversonic Robotics"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "platform-engineer": {
+    "src": "img/programminggroup-960.webp",
+    "width": 960,
+    "height": 720,
+    "srcset": [
+      ["img/programminggroup-640.webp", 640],
+      ["img/programminggroup-960.webp", 960]
+    ],
+    "thumb": "programminggroup.jpeg",
+    "alt": {
+      "en": "Developer coding on a laptop during an event",
+      "it": "Sviluppatore al portatile durante un evento"
+    },
+    "og": "img/og-platform-engineer.jpg"
+  },
+  "radiolabs": {
+    "src": "img/logo-radiolabs.webp",
+    "width": 507,
+    "height": 195,
+    "thumb": "RadioLabs-1.png",
+    "alt": {
+      "en": "Radiolabs",
+      "it": "Radiolabs"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "rauno-de-pasquale": {
+    "src": "img/rauno-de-pasquale-900.webp",
+    "width": 900,
+    "height": 1200,
+    "srcset": [
+      ["img/rauno-de-pasquale-440.webp", 440],
+      ["img/rauno-de-pasquale-900.webp", 900]
+    ],
+    "thumb": "IMG_6247.png",
+    "alt": {
+      "en": "Rauno De Pasquale",
+      "it": "Rauno De Pasquale"
+    },
+    "og": "img/og-rauno-de-pasquale.jpg"
+  },
+  "reliability-engineering-services": {
+    "src": "img/women-top-working-1240.webp",
+    "width": 1240,
+    "height": 1114,
+    "srcset": [
+      ["img/women-top-working-640.webp", 640],
+      ["img/women-top-working-1240.webp", 1240]
+    ],
+    "thumb": "women-top-working-q3smpn95bjrpqv324h76tx1u3t9do8413p9pkordow.jpg",
+    "alt": {
+      "en": "Woman writing at a desk seen from above",
+      "it": "Donna che scrive alla scrivania, vista dall’alto"
+    },
+    "og": "img/og-reliability-engineering-services.jpg"
+  },
+  "salvatore-barretta": {
+    "src": "img/salvatore-barretta-900.webp",
+    "width": 900,
+    "height": 1200,
+    "srcset": [
+      ["img/salvatore-barretta-440.webp", 440],
+      ["img/salvatore-barretta-900.webp", 900]
+    ],
+    "thumb": "salvatore-barretta-1.png",
+    "alt": {
+      "en": "Salvatore Barretta",
+      "it": "Salvatore Barretta"
+    },
+    "og": "img/og-salvatore-barretta.jpg"
+  },
+  "samuele-camatari": {
+    "src": "img/samuele-camatari-900.webp",
+    "width": 900,
+    "height": 1200,
+    "srcset": [
+      ["img/samuele-camatari-440.webp", 440],
+      ["img/samuele-camatari-900.webp", 900]
+    ],
+    "thumb": "samuele-camatari.png",
+    "alt": {
+      "en": "Samuele Camatari",
+      "it": "Samuele Camatari"
+    },
+    "og": "img/og-samuele-camatari.jpg"
+  },
+  "sportclubby": {
+    "src": "img/logo-sportclubby.webp",
+    "width": 255,
+    "height": 203,
+    "thumb": "SportClubby.png",
+    "alt": {
+      "en": "SportClubby",
+      "it": "SportClubby"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "swarco": {
+    "src": "img/logo-swarco.webp",
+    "width": 257,
+    "height": 67,
+    "thumb": "Swarco.png",
+    "alt": {
+      "en": "Swarco",
+      "it": "Swarco"
+    },
+    "logo": true,
+    "background": "#000"
+  },
+  "tf-automation": {
+    "src": "img/mzinga-tf-automation-1240.webp",
+    "width": 1240,
+    "height": 1240,
+    "srcset": [
+      ["img/mzinga-tf-automation-640.webp", 640],
+      ["img/mzinga-tf-automation-1240.webp", 1240]
+    ],
+    "thumb": "mzinga-tf-automation.png",
+    "alt": {
+      "en": "Cloud infrastructure assembled from blocks",
+      "it": "Infrastruttura cloud composta da blocchi"
+    },
+    "og": "img/og-tf-automation.jpg"
+  },
+  "tpt-hub": {
+    "src": "img/logo-tpt-hub.webp",
+    "width": 257,
+    "height": 112,
+    "thumb": "tpthub.png",
+    "alt": {
+      "en": "TPT Hub",
+      "it": "TPT Hub"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "westpole": {
+    "src": "img/logo-westpole.webp",
+    "width": 253,
+    "height": 69,
+    "thumb": "Westpole.png",
+    "alt": {
+      "en": "Westpole",
+      "it": "Westpole"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "wetrack": {
+    "src": "img/logo-wetrack.webp",
+    "width": 255,
+    "height": 97,
+    "thumb": "WeTrack.png",
+    "alt": {
+      "en": "WeTrack",
+      "it": "WeTrack"
+    },
+    "logo": true,
+    "background": "#fff"
+  },
+  "wiz-team": {
+    "src": "img/logo-wiz-team.webp",
+    "width": 257,
+    "height": 116,
+    "thumb": "WizTeam.png",
+    "alt": {
+      "en": "Wiz-Team",
+      "it": "Wiz-Team"
+    },
+    "logo": true,
+    "background": "#000"
+  },
+  "work-with-us": {
+    "src": "img/peopleandsun-960.webp",
+    "width": 960,
+    "height": 720,
+    "srcset": [
+      ["img/peopleandsun-640.webp", 640],
+      ["img/peopleandsun-960.webp", 960]
+    ],
+    "thumb": "peopleandsun.jpeg",
+    "alt": {
+      "en": "Six people waving against the sunset",
+      "it": "Sei persone che salutano davanti al tramonto"
+    },
+    "og": "img/og-about-us.jpg",
+    "portrait": {
+      "src": "img/peopleandsun-portrait-840.webp",
+      "width": 840,
+      "height": 1120,
+      "srcset": [
+        ["img/peopleandsun-portrait-440.webp", 440],
+        ["img/peopleandsun-portrait-840.webp", 840]
+      ],
+      "alt": {
+        "en": "Six people waving against the sunset",
+        "it": "Sei persone che salutano davanti al tramonto"
+      }
+    }
+  },
+  "about-us": {
+    "src": "img/peopleandsun-960.webp",
+    "width": 960,
+    "height": 720,
+    "srcset": [
+      ["img/peopleandsun-640.webp", 640],
+      ["img/peopleandsun-960.webp", 960]
+    ],
+    "thumb": "peopleandsun.jpeg",
+    "alt": {
+      "en": "Six people waving against the sunset",
+      "it": "Sei persone che salutano davanti al tramonto"
+    },
+    "og": "img/og-about-us.jpg"
+  }
+}
