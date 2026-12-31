@@ -22,7 +22,31 @@ Run `yarn` and then `yarn start`
 docker run -p 3000:3000 -e REACT_APP_API_BASE_URL=https://api.example.com -e TITLE="My site" ghcr.io/newesissrl/newesis-sample-frontend:<version>
 ```
 
-The web server in the image has its own dependencies in `server/`.
+The image holds nginx and the built pages, without Node. It runs as user 101 and writes only to `/tmp`, so it also works with a read-only file system:
+
+```bash
+docker run --read-only --tmpfs /tmp --cap-drop ALL -p 3000:3000 ghcr.io/newesissrl/newesis-sample-frontend:<version>
+```
+
+## Helm chart
+
+The chart is in `helm/`. `exposure.type` decides how the site is reached:
+
+| `exposure.type` | What the chart creates |
+| --- | --- |
+| `ingress` (default, used by newesis.com and mzinga.io) | An Ingress |
+| `gateway` | An HTTPRoute of the Gateway API. Set `exposure.gateway.parentRefs`; the Gateway's listener holds the certificate |
+| `none` | Only the Service |
+
+```yaml
+exposure:
+  type: gateway
+  gateway:
+    parentRefs:
+      - name: example-gateway
+        namespace: gateway-system
+        sectionName: https
+```
 
 ## Live alerts (Mzinga 2.0)
 

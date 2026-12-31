@@ -23,6 +23,17 @@ tenant:
       uri: "/contact-us"
       type: "form"  # "form" or "story"
       storySlug: ""  # Story slug when type is "story"
+# How the site is reached from outside the cluster.
+exposure:
+  # ingress (Ingress of nginx), gateway (HTTPRoute of the Gateway API) or none.
+  type: ingress
+  gateway:
+    # The Gateways the HTTPRoute attaches to, required with type gateway. Their
+    # listener has the certificate, e.g.
+    # [{name: example-gateway, namespace: gateway-system, sectionName: https}]
+    parentRefs: []
+    labels: {}
+    annotations: {}
 nodePool:
   # priority: "Spot" # To be set to force deployment in spot instances
   spot:
@@ -38,6 +49,17 @@ sampleFrontend:
   replicas: 1
   image: ghcr.io/newesissrl/newesis-sample-frontend
   imageTag: 0.1.23 # Placeholder value
+  # The image needs no rights: it runs as user 101 and writes only to /tmp.
+  containerSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop: ["ALL"]
+    seccompProfile:
+      type: RuntimeDefault
   tolerations: []
   affinity:
     nodeAffinity:

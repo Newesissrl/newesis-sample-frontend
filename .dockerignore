@@ -9,4 +9,3 @@ build
 GitVersion.yml
 .git
 helm
-server/node_modules
