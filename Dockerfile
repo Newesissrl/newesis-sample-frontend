@@ -10,14 +10,15 @@ COPY ./src/ ./src/
 COPY ./public/ ./public/
 RUN GENERATE_SOURCEMAP=false yarn build
 
-# Only nginx and the pages: no Node, no packages. Runs as user 101.
-FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine3.24-slim AS run
+# Only Alpine, its nginx and the pages: no Node. Runs as user 101.
+FROM docker.io/alpine:3.25.1 AS run
+RUN apk upgrade --no-cache && apk add --no-cache nginx
 COPY ./nginx.conf /etc/nginx/nginx.conf
 COPY --chmod=755 ./docker-entrypoint.sh /docker-entrypoint.sh
 COPY --from=build /build/build/ /app/build/
 
-USER 101
+USER 101:101
 EXPOSE 3000/tcp
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["nginx", "-e", "/dev/stderr", "-g", "daemon off;"]
